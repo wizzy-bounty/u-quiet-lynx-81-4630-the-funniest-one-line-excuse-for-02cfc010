@@ -6,10 +6,14 @@ ENTRY = (
 )
 
 
+def entry_path(out_dir):
+    return os.path.join(out_dir, "entry.txt")
+
+
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    path = entry_path(out_dir)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
